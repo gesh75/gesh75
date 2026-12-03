@@ -8,14 +8,14 @@ The working name for the stack is **GESH**.
 
 ---
 
-### Featured: [netlog-ai](https://github.com/gesh75/netlog-ai) v2.1.0 · [PyPI](https://pypi.org/project/netlog-ai/)
+### Featured: [netlog-ai](https://github.com/gesh75/netlog-ai) v3.0.0 · [PyPI](https://pypi.org/project/netlog-ai/)
 
-Sanitize-first network log analysis for NetOps:
+Sanitize-first network observability, RCA & GitOps remediation for NetOps:
 
-- 5-layer EVPN-VXLAN root-cause analysis with downstream alarm suppression
-- Log-storm compression and a reversible sanitization vault before any LLM call
-- Change plans with rollback-timer remediation (Junos, EOS, NX-OS, IOS-XE)
-- 901 tests
+- 5-layer EVPN-VXLAN RCA, declarative YAML vendor KB packs, and change-to-incident correlation (NetBox, ServiceNow, Git)
+- Log-storm compression, OTLP/Cloud/SASE & gNMI/Flow ingestion, optional DuckDB/Parquet archive, and a reversible sanitization vault before any LLM call
+- Bidirectional Slack/Teams ChatOps, read-only live diagnostic probing (MCP), and GitOps remediation (Ansible/Nornir/Terraform) gated by pre-change validation
+- 2,476 tests · 15 golden eval scenarios
 
 `pip install netlog-ai` · [docs](https://gesh75.github.io/netlog-ai/) · [live demo on Hugging Face](https://huggingface.co/spaces/gesh75/netlog-ai)
 
@@ -23,7 +23,7 @@ Sanitize-first network log analysis for NetOps:
 
 ### Now
 
-Shipping **netlog-ai v2.1.0** (vendor-safe remediation + two-way ITSM). Next: keep public About/docs aligned with releases, and grow the GESH Lab docs hub.
+Shipping **netlog-ai v3.0.0** (declarative YAML KB, change correlation, Slack/Teams ChatOps, OTLP/gNMI/Cloud connectors, DuckDB/Parquet archive, and GitOps pre-change validation). Next: keep public About/docs aligned with releases, and grow the GESH Lab docs hub.
 
 ---
 
@@ -33,7 +33,7 @@ Docs hub → [gesh75.github.io](https://gesh75.github.io/) · Hugging Face → [
 
 | Project | One-liner | Status |
 |---|---|---|
-| **[netlog-ai](https://github.com/gesh75/netlog-ai)** | AI network observability: EVPN-VXLAN RCA, log compression, rollback-guarded remediation. | **v2.1.0** · [PyPI](https://pypi.org/project/netlog-ai/) · [docs](https://gesh75.github.io/netlog-ai/) · [HF demo](https://huggingface.co/spaces/gesh75/netlog-ai) |
+| **[netlog-ai](https://github.com/gesh75/netlog-ai)** | AI network observability: EVPN-VXLAN RCA, YAML KB, ChatOps, OTLP/gNMI, GitOps pre-change remediation. | **v3.0.0** · [PyPI](https://pypi.org/project/netlog-ai/) · [docs](https://gesh75.github.io/netlog-ai/) · [HF demo](https://huggingface.co/spaces/gesh75/netlog-ai) |
 | **[multivendor-ai-network-lab](https://github.com/gesh75/multivendor-ai-network-lab)** | 26-device lab with risk-gated auto-remediation and RFC 6241 confirmed-commit rollback. | **v0.6.0** · [portal](https://gesh75.github.io/multivendor-ai-network-lab/portal.html) |
 | **[multivendor-cli-configurator](https://github.com/gesh75/multivendor-cli-configurator)** | 70k+ CLI commands across 17 vendors — cheatsheet, N-vendor compare, CLI Studio. | **v2.0** · [docs](https://gesh75.github.io/multivendor-cli-configurator/) · [HF Space](https://huggingface.co/spaces/gesh75/multivendor-cli-configurator) · [Intent finder](https://gesh75-multivendor-cli-configurator.static.hf.space/intent-finder.html) |
 | **[argus](https://github.com/gesh75/argus)** | Supervised, fail-closed defensive assessment — 7-layer guardrail, HMAC audit, 315 tests. | supervised RC · [docs](https://gesh75.github.io/argus/) |
