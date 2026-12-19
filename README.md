@@ -41,7 +41,7 @@ Docs hub → [gesh75.github.io](https://gesh75.github.io/) · Hugging Face → [
 | **[argus](https://github.com/gesh75/argus)** | Supervised, fail-closed defensive assessment — 7-layer guardrail, HMAC audit, 315 tests. | supervised RC · [docs](https://gesh75.github.io/argus/) |
 | **[aegis](https://github.com/gesh75/aegis)** | Air-gapped change validation on a containerlab twin; sealed compliance evidence; zero egress. | **v0.2.0** · [docs](https://gesh75.github.io/aegis/) |
 | **[multivendor-cli-configurator](https://github.com/gesh75/multivendor-cli-configurator)** | 70,000+ CLI commands across 17 vendors — cheatsheet, N-vendor compare, CLI Studio. | **v2.0** · [docs](https://gesh75.github.io/multivendor-cli-configurator/) · [HF Space](https://huggingface.co/spaces/gesh75/multivendor-cli-configurator) · [Intent finder](https://gesh75-multivendor-cli-configurator.static.hf.space/intent-finder.html) |
-| **[netbox-mcp-server](https://github.com/gesh75/netbox-mcp-server)** | Read-only MCP server for NetBox data in LLMs. | public · no release tag |
+| **[netbox-mcp-server](https://github.com/gesh75/netbox-mcp-server)** | Read-only MCP server for NetBox data in LLMs. | active |
 
 ### Labs & Architecture
 
