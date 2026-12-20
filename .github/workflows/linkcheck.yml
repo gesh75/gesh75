@@ -3,13 +3,27 @@ name: README link check
 on:
   push:
     branches: [main]
+    paths: ["README.md", "scripts/check_readme_links.py", "tests/**", ".github/workflows/linkcheck.yml"]
   pull_request:
+    paths: ["README.md", "scripts/check_readme_links.py", "tests/**", ".github/workflows/linkcheck.yml"]
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linkcheck-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   links:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - name: Run link checker unit tests
+        run: python3 -m unittest discover -s tests -v
       - name: Check README outbound links
         run: python3 scripts/check_readme_links.py
