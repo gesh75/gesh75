@@ -65,7 +65,8 @@ class UrlsFromTests(unittest.TestCase):
     def test_backticks_and_bold_markers_stripped(self):
         text = (
             "`https://example.com/code` **https://example.com/bold** "
-            "__https://example.com/under__ *https://example.com/star*"
+            "__https://example.com/under__ *https://example.com/star* "
+            "https://example.com/path_"
         )
         self.assertEqual(
             links.urls_from(text),
@@ -74,6 +75,9 @@ class UrlsFromTests(unittest.TestCase):
                 "https://example.com/bold",
                 "https://example.com/under",
                 "https://example.com/star",
+                # A single trailing underscore is part of the URL path,
+                # not a Markdown marker, so it is preserved.
+                "https://example.com/path_",
             ],
         )
 
@@ -161,10 +165,17 @@ class CheckTests(unittest.TestCase):
                 self.assertEqual(self._methods(mock_urlopen), ["HEAD", "GET"])
 
     def test_get_fallback_transport_error_returns_zero_without_raising(self):
+        # Every attempt hits the same fallback transport failure; after
+        # the retries are exhausted check() returns (0, ...) instead of
+        # raising.
         with (
             mock.patch(
                 "check_readme_links.urllib.request.urlopen",
                 side_effect=[
+                    _http_error(self.URL, 405),
+                    urllib.error.URLError("boom"),
+                    _http_error(self.URL, 405),
+                    urllib.error.URLError("boom"),
                     _http_error(self.URL, 405),
                     urllib.error.URLError("boom"),
                 ],
@@ -175,8 +186,24 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertTrue(detail.startswith("URLError:"), detail)
         self.assertIn("boom", detail)
-        self.assertEqual(mock_urlopen.call_count, 2)
-        mock_sleep.assert_not_called()
+        self.assertEqual(mock_urlopen.call_count, 6)
+        self.assertEqual([call.args[0] for call in mock_sleep.call_args_list], [1, 2])
+
+    def test_get_fallback_transport_error_retries_and_succeeds(self):
+        with (
+            mock.patch(
+                "check_readme_links.urllib.request.urlopen",
+                side_effect=[
+                    _http_error(self.URL, 405),
+                    urllib.error.URLError("flaky"),
+                    _resp(200, self.URL),
+                ],
+            ) as mock_urlopen,
+            mock.patch("check_readme_links.time.sleep") as mock_sleep,
+        ):
+            self.assertEqual(links.check(self.URL), (200, self.URL))
+        self.assertEqual(self._methods(mock_urlopen), ["HEAD", "GET", "HEAD"])
+        mock_sleep.assert_called_once_with(1)
 
     def test_retry_succeeds_after_transient_503(self):
         with (

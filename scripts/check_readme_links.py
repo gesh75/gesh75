@@ -25,12 +25,20 @@ RETRY_STATUSES = (429, 502, 503, 504)
 BACKOFF_SECONDS = (1, 2)
 USER_AGENT = "gesh75-linkcheck/1"
 URL_RE = re.compile(r"https?://[^\s<>\"'\[\]]+")
-_TRAILING_CHARS = "`*_.,;:"
+_TRAILING_CHARS = "`*.,;:"
 
 
 def _clean_url(raw: str) -> str:
     url = raw
     while url:
+        if url[-1] == "_":
+            # Strip a Markdown bold wrapper (__url__), but preserve a
+            # single trailing underscore: it can be part of the URL path.
+            run = len(url) - len(url.rstrip("_"))
+            if run < 2:
+                break
+            url = url[:-run]
+            continue
         if url[-1] in _TRAILING_CHARS:
             url = url[:-1]
             continue
@@ -80,11 +88,10 @@ def check(url: str) -> tuple[int, str]:
     for attempt in range(len(BACKOFF_SECONDS) + 1):
         status, detail = _request(url, "HEAD")
         if status in GET_FALLBACK_STATUSES:
+            # _request never raises: a transport failure in the GET
+            # fallback comes back as (0, ...) and flows into the same
+            # retry logic below instead of crashing or failing fast.
             status, detail = _request(url, "GET")
-            if status == 0:
-                # Transport failure inside the GET fallback: fail soft
-                # with the mapped (0, ...) result instead of raising.
-                return status, detail
         if (status == 0 or status in RETRY_STATUSES) and attempt < len(BACKOFF_SECONDS):
             time.sleep(BACKOFF_SECONDS[attempt])
             continue
